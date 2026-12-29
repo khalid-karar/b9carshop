@@ -4,10 +4,11 @@ import json, html, urllib.parse
 from pathlib import Path
 from PIL import Image
 
-SITE = "https://b9carshop.com"
+SITE = "https://www.b9carshop.com"
 TEL, WA = "+966590205155", "966590205155"
 IG = "https://www.instagram.com/b9.dents_repairs/"
 TT = "https://www.tiktok.com/@b950804"
+CR = "7050745707"
 PLACE = urllib.parse.quote("B9 لتعديل وشفط السيارات الدمام")
 MAP_EMBED = f"https://www.google.com/maps?q={PLACE}&output=embed"
 MAP_LINK = f"https://www.google.com/maps/search/?api=1&query={PLACE}"
@@ -50,7 +51,7 @@ AR = dict(
  faq=[("هل الشفط يأثر على دهان الوكالة؟","إذا كان الدهان سليماً، تتم العملية من خلف الصاج بدون رش، فيبقى الدهان الأصلي."),
    ("هل كل صدمة تنفع للشفط؟","لا. الخدوش العميقة والدهان المتشقق والمعدن المتمدد تحتاج سمكرة أو دهان. الفحص يحدد ذلك."),
    ("كم السعر؟","يعتمد على حجم الصدمة ومكانها. أرسل صورة لتقييم مبدئي.")],
- bar=("واتساب","اتصال"), tag="الدمام، المملكة العربية السعودية")
+ bar=("واتساب","اتصال"), tag="الدمام، المملكة العربية السعودية", cr="السجل التجاري", phone="059 020 5155")
 
 EN = dict(
  lang="en", dir="ltr", path="/en/", other=("../", "العربية"),
@@ -89,7 +90,7 @@ EN = dict(
  faq=[("Does dent pulling affect factory paint?","When the paint is intact, the work is done from behind the panel without spraying, so the original paint stays."),
    ("Can every dent be pulled?","No. Deep scratches, cracked paint and stretched metal need body work or paint. The inspection decides."),
    ("How much does it cost?","It depends on the size and position of the dent. Send a photo for a first estimate.")],
- bar=("WhatsApp","Call"), tag="Dammam, Saudi Arabia")
+ bar=("WhatsApp","Call"), tag="Dammam, Saudi Arabia", cr="Commercial Registration", phone="+966 59 020 5155")
 
 ROOT = Path(__file__).parent
 e = lambda s: html.escape(s, quote=True)
@@ -134,6 +135,7 @@ def page(t):
 <header><div class="wrap">
 <a class="brand" href="#top"><img src="{r}assets/img/logo-mark.png" alt="{e(t["name"])}"></a>
 <nav class="nav">{nav}</nav>
+<a class="head-wa btn-gold" href="{wa}">{t["bar"][0]}</a>
 <a class="lang" href="{t["other"][0]}">{t["other"][1]}</a>
 </div></header>
 <main id="top">
@@ -169,12 +171,12 @@ def page(t):
 <button class="btn btn-gold" type="submit">{t["send"]}</button></form></div></section>
 <section class="light" id="visit"><div class="wrap split" style="align-items:start">
 <div><h2>{t["visit_h"]}</h2><p>{t["addr"]}</p><table class="hours">{hours}</table>
-<p><a href="tel:{TEL}" dir="ltr">+966 59 020 5155</a></p>{img("shopfront", t["front"]).replace("<img ", '<img class="front" ')}<div class="actions"><a class="btn btn-gold" href="{MAP_LINK}">{t["dirs"]}</a></div></div>
+<p><a href="tel:{TEL}" dir="ltr">{t["phone"]}</a></p>{img("shopfront", t["front"]).replace("<img ", '<img class="front" ')}<div class="actions"><a class="btn btn-gold" href="{MAP_LINK}">{t["dirs"]}</a></div></div>
 <iframe class="map" src="{MAP_EMBED}" title="{e(t["name"])}" loading="lazy"></iframe></div></section>
 <section><div class="wrap"><h2>{t["faq_h"]}</h2>{faq}</div></section>
 </main>
 <footer><div class="wrap"><img src="{r}assets/img/logo.png" alt="B9. Precision repair. Factory finish." loading="lazy">
-<div><p>{t["name"]}</p><p>{t["tag"]}</p></div><nav><a href="{IG}">Instagram</a><a href="{TT}">TikTok</a><a href="{wa}">WhatsApp</a></nav></div></footer>
+<div><p>{t["name"]}</p><p>{t["tag"]}</p><p>{t["cr"]}: <span dir="ltr">{CR}</span></p></div><nav><a href="{IG}">Instagram</a><a href="{TT}">TikTok</a><a href="{wa}">WhatsApp</a></nav></div></footer>
 <div class="bar"><a class="btn btn-gold" href="{wa}">{t["bar"][0]}</a><a class="btn btn-line" href="tel:{TEL}">{t["bar"][1]}</a></div>
 <script src="{r}assets/js/main.js"></script>
 </body></html>
