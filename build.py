@@ -7,7 +7,7 @@ from PIL import Image
 SITE = "https://b9shop.com"
 TEL, WA = "+966590205155", "966590205155"
 IG = "https://www.instagram.com/b9.dents_repairs/"
-TT = "https://www.tiktok.com/@b950804"
+TT = "https://www.tiktok.com/@b9.dent.repair"
 CR = "7050745707"
 PLACE = urllib.parse.quote("B9 لتعديل وشفط السيارات الدمام")
 MAP_EMBED = f"https://www.google.com/maps?q={PLACE}&output=embed"
