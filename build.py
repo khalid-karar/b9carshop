@@ -4,7 +4,7 @@ import json, html, urllib.parse
 from pathlib import Path
 from PIL import Image
 
-SITE = "https://www.b9carshop.com"
+SITE = "https://b9shop.com"
 TEL, WA = "+966590205155", "966590205155"
 IG = "https://www.instagram.com/b9.dents_repairs/"
 TT = "https://www.tiktok.com/@b950804"
